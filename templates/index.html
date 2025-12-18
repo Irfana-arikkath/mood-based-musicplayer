@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Music Player</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 600px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid gray;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        iframe {
+            margin-top: 20px;
+            width: 500px;
+            height: 500px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎵 Mood-Based Music Player</h2>
+
+    <form method="POST">
+        <input type="text" name="feeling" placeholder="How are you feeling?">
+        <button type="submit">Play Song</button>
+    </form>
+
+    {% if feeling %}
+        <h3>Your Mood: {{ feeling }}</h3>
+    {% endif %}
+
+    {% if song %}
+        <iframe src="{{ song }}" allowfullscreen></iframe>
+    {% endif %}
+</div>
+
+</body>
+</html>
